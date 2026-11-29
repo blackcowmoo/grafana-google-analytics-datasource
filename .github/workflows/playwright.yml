@@ -9,7 +9,7 @@ permissions:
 jobs:
   resolve-versions:
     name: Resolve Grafana images
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 3
     outputs:
       matrix: ${{ steps.resolve-versions.outputs.matrix }}
@@ -23,13 +23,17 @@ jobs:
           skip-grafana-dev-image: true
   playwright-tests:
     needs: resolve-versions
+    # Dependabot pull requests do not receive repository secrets. Running the
+    # credential-dependent suite in that context creates empty JSON files and
+    # produces misleading authentication failures.
+    if: github.actor != 'dependabot[bot]'
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         GRAFANA_IMAGE: ${{fromJson(needs.resolve-versions.outputs.matrix)}}
     name: e2e ${{ matrix.GRAFANA_IMAGE.name }}@${{ matrix.GRAFANA_IMAGE.VERSION }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
