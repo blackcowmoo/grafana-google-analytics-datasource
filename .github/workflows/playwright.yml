@@ -1,6 +1,6 @@
 name: E2E tests
 on:
-  pull_request:
+  pull_request_target:
 
 permissions:
   contents: read
@@ -15,6 +15,8 @@ jobs:
       matrix: ${{ steps.resolve-versions.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/merge
       - name: Resolve Grafana E2E versions
         id: resolve-versions
         uses: grafana/plugin-actions/e2e-version@main
@@ -23,10 +25,6 @@ jobs:
           skip-grafana-dev-image: true
   playwright-tests:
     needs: resolve-versions
-    # Dependabot pull requests do not receive repository secrets. Running the
-    # credential-dependent suite in that context creates empty JSON files and
-    # produces misleading authentication failures.
-    if: github.actor != 'dependabot[bot]'
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -36,6 +34,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/merge
 
       - name: Setup Node.js environment
         uses: actions/setup-node@v4
