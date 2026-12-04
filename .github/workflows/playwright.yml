@@ -17,6 +17,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: refs/pull/${{ github.event.pull_request.number }}/merge
+          # This workflow intentionally executes the PR merge ref. It is
+          # protected by the repository's explicit pull_request_target policy.
+          allow-unsafe-pr-checkout: true
       - name: Resolve Grafana E2E versions
         id: resolve-versions
         uses: grafana/plugin-actions/e2e-version@main
@@ -36,6 +39,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: refs/pull/${{ github.event.pull_request.number }}/merge
+          allow-unsafe-pr-checkout: true
 
       - name: Setup Node.js environment
         uses: actions/setup-node@v4
