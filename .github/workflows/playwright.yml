@@ -9,6 +9,7 @@ permissions:
 jobs:
   resolve-versions:
     name: Resolve Grafana images
+    environment: fork-e2e-approval
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     outputs:
@@ -17,6 +18,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: refs/pull/${{ github.event.pull_request.number }}/merge
+          # This workflow intentionally executes the PR merge ref. It is
+          # protected by the repository's explicit pull_request_target policy.
+          allow-unsafe-pr-checkout: true
       - name: Resolve Grafana E2E versions
         id: resolve-versions
         uses: grafana/plugin-actions/e2e-version@main
@@ -25,6 +29,7 @@ jobs:
           skip-grafana-dev-image: true
   playwright-tests:
     needs: resolve-versions
+    environment: fork-e2e-approval
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -36,6 +41,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: refs/pull/${{ github.event.pull_request.number }}/merge
+          allow-unsafe-pr-checkout: true
 
       - name: Setup Node.js environment
         uses: actions/setup-node@v4
