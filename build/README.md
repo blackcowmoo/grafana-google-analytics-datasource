@@ -43,7 +43,7 @@ yarn build
 
 ### Backend
 
-1. Update [Grafana plugin SDK for Go](https://grafana.com/docs/grafana/latest/developers/plugins/backend/grafana-plugin-sdk-for-go/) dependency to the latest minor version:
+1. Update [Grafana plugin SDK for Go](https://grafana.com/developers/plugin-tools/key-concepts/backend-plugins/grafana-plugin-sdk-for-go/) dependency to the latest minor version:
 
 ```bash
 go get -u github.com/grafana/grafana-plugin-sdk-go
