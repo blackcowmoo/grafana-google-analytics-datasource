@@ -23,7 +23,7 @@ COPY src ./src
 RUN yarn build
 
 # ---- Backend build stage: produces the plugin binary + dlv under ./dist ----
-FROM golang:1.26.4 AS backend-builder
+FROM golang:1.27.3 AS backend-builder
 WORKDIR /app
 ENV GOFLAGS=-buildvcs=false
 COPY go.mod go.sum ./
