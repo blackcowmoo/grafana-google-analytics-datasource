@@ -3,7 +3,7 @@
 ## 0.3.3
 - Enable Grafana-managed alerting ([#182](https://github.com/blackcowmoo/grafana-google-analytics-datasource/pull/182))
 - Fix config editor and query editor E2E assertions ([#183](https://github.com/blackcowmoo/grafana-google-analytics-datasource/pull/183))
-- Update dependencies and SDKs, and clear high/critical security advisories ([#179](https://github.com/blackcowmoo/grafana-google-analytics-datasource/pull/179), [#180](https://github.com/blackcowmoo/grafana-google-analytics-datasource/pull/180), [#184](https://github.com/blackcowmoo/grafana-google-analytics-datasource/pull/184), [#186](https://github.com/blackcowmoo/grafana-google-analytics-datasource/pull/186))
+- Update dependencies and SDKs, and clear security advisories ([#179](https://github.com/blackcowmoo/grafana-google-analytics-datasource/pull/179), [#180](https://github.com/blackcowmoo/grafana-google-analytics-datasource/pull/180), [#184](https://github.com/blackcowmoo/grafana-google-analytics-datasource/pull/184), [#186](https://github.com/blackcowmoo/grafana-google-analytics-datasource/pull/186))
 - Require approval for fork E2E workflow runs ([#185](https://github.com/blackcowmoo/grafana-google-analytics-datasource/pull/185))
 - Fix broken Grafana backend plugin documentation link ([#191](https://github.com/blackcowmoo/grafana-google-analytics-datasource/pull/191))
 
