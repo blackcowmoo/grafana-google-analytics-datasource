@@ -29,7 +29,6 @@ jobs:
           skip-grafana-dev-image: true
   playwright-tests:
     needs: resolve-versions
-    environment: fork-e2e-approval
     timeout-minutes: 60
     strategy:
       fail-fast: false
